@@ -107,7 +107,7 @@ export function CodeEditor() {
   const lineCount = tab.code.trim().split("\n").length;
 
   return (
-    <div className="glass overflow-hidden rounded-3xl">
+    <div dir="ltr" className="glass overflow-hidden rounded-3xl">
       <div
         className="flex flex-wrap gap-2 border-b border-white/10 px-4 py-3.5"
         role="tablist"
