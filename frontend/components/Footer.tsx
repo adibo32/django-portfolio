@@ -1,8 +1,10 @@
 "use client";
 
+import { usePages } from "@/lib/usePages";
 import { GithubLogo, LinkedinLogo, EnvelopeSimple, FacebookLogo } from "@phosphor-icons/react";
 
 export function Footer() {
+  const t = usePages().footer;
   return (
     <footer className="border-t border-border bg-surface py-12 md:py-16">
       <div className="container-max">
@@ -14,14 +16,14 @@ export function Footer() {
               Adib Tajouri
             </h3>
             <p className="text-sm text-muted">
-              Freelance Odoo Developer & Python Backend Engineer
+              {t.role}
             </p>
           </div>
 
           {/* Tech Stack */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-widest text-foreground mb-3">
-              Tech Stack
+              {t.techStack}
             </h4>
             <p className="text-sm text-muted">
               Odoo · Python · Django · Flask · REST APIs · PostgreSQL · Docker
@@ -31,9 +33,9 @@ export function Footer() {
           {/* Location */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-widest text-foreground mb-3">
-              Location
+              {t.location}
             </h4>
-            <p className="text-sm text-muted">Düsseldorf, NRW · Offen für Remote</p>
+            <p className="text-sm text-muted">{t.locationText}</p>
           </div>
         </div>
 
@@ -44,7 +46,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Copyright */}
           <div className="text-sm text-muted text-center md:text-left">
-            © {new Date().getFullYear()} Adib Tajouri. Alle Rechte vorbehalten.
+            © {new Date().getFullYear()} Adib Tajouri. {t.rights}
           </div>
 
           {/* Social Links */}
@@ -89,7 +91,7 @@ export function Footer() {
 
           {/* Tech */}
           <div className="text-xs text-muted text-center md:text-right">
-            Softwareentwickler aus Düsseldorf
+            {t.tagline}
           </div>
         </div>
       </div>

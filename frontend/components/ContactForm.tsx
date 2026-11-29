@@ -1,22 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePages } from "@/lib/usePages";
 import { CheckCircle, Warning, XCircle } from "@phosphor-icons/react";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
-const FIELD_LABELS: Record<string, string> = {
-  name: "Name",
-  email: "E-Mail",
-  phone: "Telefon",
-  project_type: "Projekttyp",
-  description: "Beschreibung",
-};
+type FormText = ReturnType<typeof usePages>["form"];
 
 // Übersetzt Fehlerantworten des Backends (DRF) in eine lesbare Meldung
-async function readError(response: Response): Promise<string> {
+async function readError(response: Response, t: FormText): Promise<string> {
   if (response.status === 429) {
-    return "Zu viele Anfragen. Bitte versuche es in einer Stunde erneut oder schreibe mir direkt an tadib24@gmail.com.";
+    return t.tooMany;
   }
   try {
     const data = await response.json();
@@ -24,23 +19,22 @@ async function readError(response: Response): Promise<string> {
     if (data && typeof data === "object") {
       const lines = Object.entries(data).map(([field, msgs]) => {
         const text = Array.isArray(msgs) ? msgs.join(" ") : String(msgs);
-        return `${FIELD_LABELS[field] ?? field}: ${text}`;
+        return `${t.fields[field] ?? field}: ${text}`;
       });
       if (lines.length) return lines.join(" | ");
     }
   } catch {
     // keine JSON-Antwort
   }
-  return `Server-Fehler (${response.status}). Bitte versuche es später erneut.`;
+  return t.server.replace("{status}", String(response.status));
 }
 
 export function ContactForm() {
+  const t = usePages().form;
   const [isClient, setIsClient] = useState(false);
   const [formState, setFormState] = useState<FormState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState(
-    "Anfrage erfolgreich versendet! Ich werde mich bald bei dir melden."
-  );
+  const [successKind, setSuccessKind] = useState<"ok" | "degraded">("ok");
   const [successDegraded, setSuccessDegraded] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -86,28 +80,20 @@ export function ContactForm() {
       });
 
       if (!response.ok) {
-        throw new Error(await readError(response));
+        throw new Error(await readError(response, t));
       }
 
       // Backend meldet email_sent=false, wenn die Anfrage gespeichert,
       // die Benachrichtigungs-Mail aber nicht rausgegangen ist.
+      let kind: "ok" | "degraded" = "ok";
       try {
         const data = await response.json();
-        if (data?.email_sent === false) {
-          setSuccessDegraded(true);
-          setSuccessMessage(
-            "Anfrage erhalten! Die E-Mail-Benachrichtigung hat gerade nicht funktioniert - schreibe mir sicherheitshalber direkt an tadib24@gmail.com."
-          );
-        } else {
-          setSuccessMessage(
-            "Anfrage erfolgreich versendet! Ich werde mich bald bei dir melden."
-          );
-        }
+        if (data?.email_sent === false) kind = "degraded";
       } catch {
-        setSuccessMessage(
-          "Anfrage erfolgreich versendet! Ich werde mich bald bei dir melden."
-        );
+        // keine JSON-Antwort
       }
+      setSuccessDegraded(kind === "degraded");
+      setSuccessKind(kind);
 
       setFormState("success");
       setFormData({
@@ -125,13 +111,11 @@ export function ContactForm() {
     } catch (error) {
       setFormState("error");
       if (error instanceof TypeError) {
-        setErrorMessage(
-          "Der Server ist gerade nicht erreichbar. Bitte versuche es später erneut oder schreibe mir direkt an tadib24@gmail.com."
-        );
+        setErrorMessage(t.unreachable);
       } else if (error instanceof Error) {
         setErrorMessage(error.message);
       } else {
-        setErrorMessage("Ein Fehler ist aufgetreten. Bitte versuche es später erneut.");
+        setErrorMessage(t.generic);
       }
     }
   };
@@ -145,7 +129,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Name */}
       <div>
-        <label className="block text-sm font-medium mb-2">Name *</label>
+        <label className="block text-sm font-medium mb-2">{t.name}</label>
         <input
           type="text"
           name="name"
@@ -154,13 +138,13 @@ export function ContactForm() {
           required
           minLength={2}
           className="w-full px-4 py-2 rounded-lg border border-border bg-surface text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent"
-          placeholder="Dein Name"
+          placeholder={t.namePh}
         />
       </div>
 
       {/* Email */}
       <div>
-        <label className="block text-sm font-medium mb-2">Email *</label>
+        <label className="block text-sm font-medium mb-2">{t.email}</label>
         <input
           type="email"
           name="email"
@@ -168,86 +152,82 @@ export function ContactForm() {
           onChange={handleChange}
           required
           className="w-full px-4 py-2 rounded-lg border border-border bg-surface text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent"
-          placeholder="deine@email.com"
+          placeholder={t.emailPh}
         />
       </div>
 
       {/* Company */}
       <div>
-        <label className="block text-sm font-medium mb-2">Unternehmen</label>
+        <label className="block text-sm font-medium mb-2">{t.company}</label>
         <input
           type="text"
           name="company"
           value={formData.company}
           onChange={handleChange}
           className="w-full px-4 py-2 rounded-lg border border-border bg-surface text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent"
-          placeholder="Dein Unternehmen (optional)"
+          placeholder={t.companyPh}
         />
       </div>
 
       {/* Phone */}
       <div>
-        <label className="block text-sm font-medium mb-2">Telefon</label>
+        <label className="block text-sm font-medium mb-2">{t.phone}</label>
         <input
           type="tel"
           name="phone"
           value={formData.phone}
           onChange={handleChange}
           className="w-full px-4 py-2 rounded-lg border border-border bg-surface text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent"
-          placeholder="+49 123 456789 (optional)"
+          placeholder={t.phonePh}
         />
       </div>
 
       {/* Project Type */}
       <div>
-        <label className="block text-sm font-medium mb-2">Projekttyp *</label>
+        <label className="block text-sm font-medium mb-2">{t.projectType}</label>
         <select
           name="project_type"
           value={formData.project_type}
           onChange={handleChange}
           className="w-full px-4 py-2 rounded-lg border border-border bg-surface text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         >
-          <option value="Odoo">Odoo</option>
-          <option value="Python">Python</option>
-          <option value="Django">Django</option>
-          <option value="Flask">Flask</option>
-          <option value="API / Integration">API / Integration</option>
-          <option value="KI / Chatbot">KI / Chatbot</option>
-          <option value="Automatisierung">Automatisierung</option>
-          <option value="Digitalisierung">Digitalisierung</option>
-          <option value="Andere">Andere</option>
+          {t.types.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
         </select>
       </div>
 
       {/* Budget */}
       <div>
-        <label className="block text-sm font-medium mb-2">Budget</label>
+        <label className="block text-sm font-medium mb-2">{t.budget}</label>
         <input
           type="text"
           name="budget"
           value={formData.budget}
           onChange={handleChange}
           className="w-full px-4 py-2 rounded-lg border border-border bg-surface text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent"
-          placeholder="z.B. 5.000 - 10.000€ (optional)"
+          placeholder={t.budgetPh}
         />
       </div>
 
       {/* Timeframe */}
       <div>
-        <label className="block text-sm font-medium mb-2">Zeitrahmen</label>
+        <label className="block text-sm font-medium mb-2">{t.timeframe}</label>
         <input
           type="text"
           name="timeframe"
           value={formData.timeframe}
           onChange={handleChange}
           className="w-full px-4 py-2 rounded-lg border border-border bg-surface text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent"
-          placeholder="z.B. ASAP, innerhalb von 2 Wochen (optional)"
+          placeholder={t.timeframePh}
         />
       </div>
 
       {/* Description */}
       <div>
-        <label className="block text-sm font-medium mb-2">Beschreibung *</label>
+        <label className="block text-sm font-medium mb-2">{t.description}</label>
         <textarea
           name="description"
           value={formData.description}
@@ -256,7 +236,7 @@ export function ContactForm() {
           minLength={20}
           rows={5}
           className="w-full px-4 py-2 rounded-lg border border-border bg-surface text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent resize-none"
-          placeholder="Beschreibe dein Projekt... (mindestens 20 Zeichen)"
+          placeholder={t.descriptionPh}
         />
       </div>
 
@@ -271,7 +251,7 @@ export function ContactForm() {
         >
           <span className="inline-flex items-center gap-2">
             {successDegraded ? <Warning size={20} weight="fill" /> : <CheckCircle size={20} weight="fill" />}
-            <span>{successMessage}</span>
+            <span>{successKind === "degraded" ? t.degraded : t.success}</span>
           </span>
         </div>
       )}
@@ -291,7 +271,7 @@ export function ContactForm() {
         disabled={formState === "loading"}
         className="w-full px-6 py-3 rounded-lg bg-accent text-accent-ink font-medium hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
       >
-        {formState === "loading" ? "Wird versendet..." : "Anfrage senden"}
+        {formState === "loading" ? t.sending : t.submit}
       </button>
     </form>
   );

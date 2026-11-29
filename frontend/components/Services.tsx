@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { usePages } from "@/lib/usePages";
 import {
   Gear,
   Database,
@@ -9,52 +10,27 @@ import {
   CheckCircle,
 } from "@phosphor-icons/react";
 
-const services = [
-  {
-    id: 1,
-    title: "Odoo ERP Entwicklung",
-    description:
-      "Custom Odoo-Module, Workflows, Reports und Multi-Company-Umgebungen. Architektur für komplexe Geschäftsprozesse in Produktions-, Handels- und Dienstleistungsunternehmen.",
-    icon: Gear,
-    highlight: true,
-    useCases: ["Custom Modules", "Workflow Automation", "Multi-Company Design"],
-  },
-  {
-    id: 2,
-    title: "Python Backend & APIs",
-    description:
-      "Django, Flask und REST APIs für robuste Backend-Systeme. Datenbankdesign, Query-Optimierung und Third-Party-Integrationen.",
-    icon: Database,
-    useCases: ["Django/Flask", "REST APIs", "PostgreSQL"],
-  },
-  {
-    id: 3,
-    title: "Enterprise-Integrationen",
-    description:
-      "Anbindung von Odoo an externe Systeme (ERP, MES, QM, Zoll). Lobster Data Platform, Middleware-Design und ETL/ELT-Orchestrierung.",
-    icon: Plug,
-    highlight: true,
-    useCases: [
-      "System-to-System Integration",
-      "Datenflow-Architektur",
-      "API-Gateways",
-    ],
-  },
-  {
-    id: 4,
-    title: "KI-Automation & Chatbots",
-    description:
-      "Intelligente Prozessautomation, Document Processing und KI-Assistenten. Integration mit Odoo und Django für adaptive Geschäftsprozesse.",
-    icon: Sparkle,
-    useCases: [
-      "Workflow Automation",
-      "Document Processing",
-      "AI Integration",
-    ],
-  },
+const META = [
+  { icon: Gear, highlight: true },
+  { icon: Database, highlight: false },
+  { icon: Plug, highlight: true },
+  { icon: Sparkle, highlight: false },
+];
+
+const TECH_LABELS = [
+  "Odoo 16",
+  "Python 3.12",
+  "Django / Flask",
+  "PostgreSQL",
+  "REST APIs",
+  "Lobster Platform",
+  "Docker",
+  "Git / Odoo.sh",
 ];
 
 export function Services() {
+  const t = usePages().skillsPage;
+  const services = t.items.map((it, i) => ({ id: i, ...it, icon: META[i].icon, highlight: META[i].highlight }));
   return (
     <section id="services" className="py-20 md:py-32 bg-surface">
       <div className="container-max">
@@ -67,14 +43,13 @@ export function Services() {
           className="mb-16 max-w-3xl"
         >
           <span className="text-xs font-mono uppercase tracking-widest text-accent mb-4 inline-block">
-            Kompetenzen
+            {t.eyebrow}
           </span>
           <h2 className="heading-lg mb-4">
-            Spezialisiert auf Enterprise-Lösungen
+            {t.title}
           </h2>
           <p className="text-lg text-muted">
-            Meine Expertise liegt in der Architektur komplexer, produktiver
-            Systeme für Unternehmen mit anspruchsvollen Anforderungen.
+            {t.text}
           </p>
         </motion.div>
 
@@ -101,7 +76,7 @@ export function Services() {
                   </div>
                   {service.highlight && (
                     <span className="text-xs font-mono uppercase tracking-widest text-accent mt-1">
-                      Core
+                      {t.core}
                     </span>
                   )}
                 </div>
@@ -113,7 +88,7 @@ export function Services() {
 
                 {/* Use Cases */}
                 <div className="space-y-2">
-                  {service.useCases.map((useCase) => (
+                  {service.useCases.map((useCase: string) => (
                     <div key={useCase} className="flex items-center gap-2">
                       <CheckCircle
                         size={16}
@@ -138,18 +113,9 @@ export function Services() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-16 pt-16 border-t border-border"
         >
-          <h3 className="heading-md mb-6">Tech Stack</h3>
+          <h3 className="heading-md mb-6">{t.techTitle}</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { label: "Odoo 16", category: "ERP" },
-              { label: "Python 3.12", category: "Backend" },
-              { label: "Django / Flask", category: "Frameworks" },
-              { label: "PostgreSQL", category: "Database" },
-              { label: "REST APIs", category: "Integration" },
-              { label: "Lobster Platform", category: "ETL/ELT" },
-              { label: "Docker", category: "DevOps" },
-              { label: "Git / Odoo.sh", category: "Tools" },
-            ].map((tech) => (
+            {TECH_LABELS.map((label, i) => ({ label, category: t.categories[i] })).map((tech) => (
               <div
                 key={tech.label}
                 className="p-4 rounded-lg bg-background border border-border text-center"
