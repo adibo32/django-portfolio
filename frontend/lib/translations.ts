@@ -431,30 +431,7 @@ const en: Dict = {
   },
 };
 
-export const translations: Record<Lang, Dict> = {
-  de,
-  en,
-  // Arabisch und Französisch: Navigation übersetzt, neue Inhalte vorerst auf Englisch.
-  ar: {
-    ...en,
-    nav: {
-      home: "الرئيسية",
-      about: "حول",
-      skills: "المهارات",
-      projects: "المشاريع",
-      contact: "اتصل",
-      cta: "ابدأ مشروع",
-    },
-  },
-  fr: {
-    ...en,
-    nav: {
-      home: "Accueil",
-      about: "À propos",
-      skills: "Compétences",
-      projects: "Projets",
-      contact: "Contact",
-      cta: "Commencer",
-    },
-  },
-};
+import { fr } from "./fr";
+import { ar } from "./ar";
+
+export const translations: Record<Lang, Dict> = { de, en, ar, fr };
