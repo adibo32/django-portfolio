@@ -1,7 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { Logo } from "@/lib/logos";
 import { useTranslation } from "@/lib/useTranslation";
+import {
+  voltboxHomeHeight,
+  voltboxHomeImage,
+  voltboxHomeWidth,
+} from "@/lib/voltbox-image";
 import { Flow, Glyph, MiniCard, PageHead } from "./parts";
 
 export function EcommerceView() {
@@ -44,6 +50,16 @@ export function EcommerceView() {
           <p className="text-base leading-[1.55] text-muted">
             {t.exampleText}
           </p>
+        </div>
+        <div className="mt-8 overflow-hidden rounded-2xl border border-white/10">
+          <Image
+            src={voltboxHomeImage}
+            alt="Voltbox"
+            width={voltboxHomeWidth}
+            height={voltboxHomeHeight}
+            sizes="(min-width: 1024px) 1100px, 100vw"
+            className="block h-auto w-full"
+          />
         </div>
       </div>
     </>
