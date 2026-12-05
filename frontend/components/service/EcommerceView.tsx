@@ -50,6 +50,14 @@ export function EcommerceView() {
           <p className="text-base leading-[1.55] text-muted">
             {t.exampleText}
           </p>
+          <a
+            href="https://voltbox.pythonanywhere.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn glass mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white"
+          >
+            {t.live} ↗
+          </a>
         </div>
         <div className="mt-8 overflow-hidden rounded-2xl border border-white/10">
           <Image
