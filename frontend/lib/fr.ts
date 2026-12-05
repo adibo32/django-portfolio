@@ -241,6 +241,7 @@ export const fr: Dict = {
       exampleTitle: "Exemple : Voltbox",
       exampleText:
         "Ma boutique de démonstration d'électronique avec Django : 24 produits inventés, un design sombre 2026 avec animations, panier, paiement et assistant de boutique. Couverte par 32 tests automatisés. Projet de démonstration : toutes les marques, tous les produits et tous les prix sont inventés, aucun paiement réel. Le code est dans un dépôt privé.",
+      live: "Voir la démo en ligne",
     },
   },
 };
