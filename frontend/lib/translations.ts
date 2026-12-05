@@ -26,7 +26,7 @@ const de = {
     services: {
       eyebrow: "01 / Kompetenzen",
       title: "Was ich baue",
-      subtitle: "Vier Bereiche, in denen ich täglich arbeite.",
+      subtitle: "Fünf Bereiche, in denen ich täglich arbeite.",
       more: "Mehr erfahren",
       fullstack: {
         title: "Full-Stack-Entwicklung",
@@ -43,6 +43,10 @@ const de = {
       ai: {
         title: "KI-Lösungen",
         text: "Chatbots und automatisierte Workflows mit Sprachmodellen, angebunden an Ihre Daten.",
+      },
+      ecommerce: {
+        title: "E-Commerce",
+        text: "Online-Shops mit Katalog, Warenkorb und Kasse, vom Produkt bis zur Bestellung.",
       },
     },
     projects: {
@@ -213,6 +217,34 @@ const de = {
       exampleText:
         "Ein Webchat auf Django-Basis, der vordefinierte Fragen beantwortet. Mein erster Schritt in Richtung Gesprächslogik.",
     },
+    ecommerce: {
+      title: "E-Commerce",
+      intro:
+        "Ein Shop ist mehr als eine Produktliste: Katalog mit Suche und Filtern, Warenkorb, Kasse mit Prüfung und ein Lagerbestand, der mit jeder Bestellung mitläuft.",
+      flow: [
+        { label: "Besucher", sub: "sucht und filtert", glyph: "Suche" },
+        { label: "Shop", sub: "Django-Katalog", glyph: "" },
+        { label: "Warenkorb", sub: "Preise inkl. MwSt.", glyph: "" },
+        { label: "Bestellung", sub: "Lagerbestand sinkt", glyph: "Bestellt" },
+      ] as FlowItem[],
+      cards: [
+        {
+          title: "Katalog und Suche",
+          text: "Kategorien, Marken-Filter, Preisgrenzen und Sortierung, damit Besucher das passende Produkt schnell finden.",
+        },
+        {
+          title: "Warenkorb und Kasse",
+          text: "Mengen ändern, Versandkosten sichtbar, Prüfung von PLZ und E-Mail vor der Bestellung.",
+        },
+        {
+          title: "Shop-Assistent",
+          text: "Ein Chat-Fenster beantwortet Fragen zu Produkten, Versand und Rückgabe, regelbasiert und ohne laufende Kosten.",
+        },
+      ] as Card[],
+      exampleTitle: "Beispiel: Voltbox",
+      exampleText:
+        "Mein Demo-Shop für Elektronik mit Django: 24 erfundene Produkte, dunkles 2026-Design mit Animationen, Warenkorb, Kasse und Shop-Assistent. Abgesichert mit 32 automatischen Tests. Demo-Projekt: Alle Marken, Produkte und Preise sind erfunden, keine echte Zahlung. Der Code liegt in einem privaten Repo.",
+    },
   },
 };
 
@@ -241,7 +273,7 @@ const en: Dict = {
     services: {
       eyebrow: "01 / Skills",
       title: "What I build",
-      subtitle: "Four areas I work in every day.",
+      subtitle: "Five areas I work in every day.",
       more: "Learn more",
       fullstack: {
         title: "Full-stack development",
@@ -258,6 +290,10 @@ const en: Dict = {
       ai: {
         title: "AI solutions",
         text: "Chatbots and automated workflows with language models, connected to your data.",
+      },
+      ecommerce: {
+        title: "E-Commerce",
+        text: "Online shops with catalog, cart and checkout, from product to order.",
       },
     },
     projects: {
@@ -427,6 +463,34 @@ const en: Dict = {
       exampleTitle: "Example: chatbot",
       exampleText:
         "A Django-based web chat that answers predefined questions. My first step toward conversation logic.",
+    },
+    ecommerce: {
+      title: "E-Commerce",
+      intro:
+        "A shop is more than a product list: a catalog with search and filters, a cart, a checkout with validation, and stock that moves with every order.",
+      flow: [
+        { label: "Visitor", sub: "searches and filters", glyph: "Search" },
+        { label: "Shop", sub: "Django catalog", glyph: "" },
+        { label: "Cart", sub: "prices incl. VAT", glyph: "" },
+        { label: "Order", sub: "stock decreases", glyph: "Ordered" },
+      ] as FlowItem[],
+      cards: [
+        {
+          title: "Catalog and search",
+          text: "Categories, brand filters, price limits and sorting help visitors find the right product fast.",
+        },
+        {
+          title: "Cart and checkout",
+          text: "Edit quantities, visible shipping costs, postal code and email validation before ordering.",
+        },
+        {
+          title: "Shop assistant",
+          text: "A chat window answers questions about products, shipping and returns, rule-based and at no running cost.",
+        },
+      ] as Card[],
+      exampleTitle: "Example: Voltbox",
+      exampleText:
+        "My demo electronics shop built with Django: 24 invented products, a dark 2026 design with animations, cart, checkout and shop assistant. Covered by 32 automated tests. Demo project: all brands, products and prices are invented, no real payment. The code lives in a private repo.",
     },
   },
 };
