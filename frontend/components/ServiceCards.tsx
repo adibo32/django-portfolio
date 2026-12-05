@@ -5,7 +5,7 @@ import { ArrowRight } from "@phosphor-icons/react";
 import { Logo, type LogoName } from "@/lib/logos";
 import { useTranslation } from "@/lib/useTranslation";
 
-type Key = "fullstack" | "erp" | "api" | "ai";
+type Key = "fullstack" | "erp" | "api" | "ai" | "ecommerce";
 
 const CARDS: {
   key: Key;
@@ -41,6 +41,13 @@ const CARDS: {
     logos: ["claude", "python"],
     span: "md:col-span-7",
     bg: "linear-gradient(200deg, rgba(217,119,87,0.2), rgba(255,255,255,0.03) 60%)",
+  },
+  {
+    key: "ecommerce",
+    href: "/leistungen/e-commerce",
+    logos: ["django", "postgresql"],
+    span: "md:col-span-12",
+    bg: "linear-gradient(160deg, rgba(161,139,255,0.2), rgba(34,211,238,0.07) 55%, rgba(255,255,255,0.03))",
   },
 ];
 
