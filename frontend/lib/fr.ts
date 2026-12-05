@@ -23,7 +23,7 @@ export const fr: Dict = {
     services: {
       eyebrow: "01 / Compétences",
       title: "Ce que je développe",
-      subtitle: "Quatre domaines dans lesquels je travaille au quotidien.",
+      subtitle: "Cinq domaines dans lesquels je travaille au quotidien.",
       more: "En savoir plus",
       fullstack: {
         title: "Développement full-stack",
@@ -40,6 +40,10 @@ export const fr: Dict = {
       ai: {
         title: "Solutions d'IA",
         text: "Chatbots et workflows automatisés avec des modèles de langage, connectés à vos données.",
+      },
+      ecommerce: {
+        title: "E-Commerce",
+        text: "Boutiques en ligne avec catalogue, panier et paiement, du produit à la commande.",
       },
     },
     projects: {
@@ -209,6 +213,34 @@ export const fr: Dict = {
       exampleTitle: "Exemple : chatbot",
       exampleText:
         "Un chat web basé sur Django qui répond à des questions prédéfinies. Mon premier pas vers la logique de conversation.",
+    },
+    ecommerce: {
+      title: "E-Commerce",
+      intro:
+        "Une boutique est plus qu'une liste de produits : un catalogue avec recherche et filtres, un panier, un paiement avec vérifications et un stock qui évolue avec chaque commande.",
+      flow: [
+        { label: "Visiteur", sub: "cherche et filtre", glyph: "Recherche" },
+        { label: "Boutique", sub: "catalogue Django", glyph: "" },
+        { label: "Panier", sub: "prix TTC", glyph: "" },
+        { label: "Commande", sub: "le stock diminue", glyph: "Commandé" },
+      ],
+      cards: [
+        {
+          title: "Catalogue et recherche",
+          text: "Catégories, filtres par marque, limites de prix et tri pour que les visiteurs trouvent vite le bon produit.",
+        },
+        {
+          title: "Panier et paiement",
+          text: "Quantités modifiables, frais de port visibles, vérification du code postal et de l'e-mail avant la commande.",
+        },
+        {
+          title: "Assistant de boutique",
+          text: "Une fenêtre de chat répond aux questions sur les produits, la livraison et les retours, par règles et sans coûts récurrents.",
+        },
+      ],
+      exampleTitle: "Exemple : Voltbox",
+      exampleText:
+        "Ma boutique de démonstration d'électronique avec Django : 24 produits inventés, un design sombre 2026 avec animations, panier, paiement et assistant de boutique. Couverte par 32 tests automatisés. Projet de démonstration : toutes les marques, tous les produits et tous les prix sont inventés, aucun paiement réel. Le code est dans un dépôt privé.",
     },
   },
 };
