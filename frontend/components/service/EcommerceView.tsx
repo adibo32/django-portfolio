@@ -1,0 +1,51 @@
+"use client";
+
+import { Logo } from "@/lib/logos";
+import { useTranslation } from "@/lib/useTranslation";
+import { Flow, Glyph, MiniCard, PageHead } from "./parts";
+
+export function EcommerceView() {
+  const t = useTranslation().detail.ecommerce;
+  const nodes = [
+    <Glyph key="i">{t.flow[0].glyph}</Glyph>,
+    <Logo key="d" name="django" size={44} />,
+    <Logo key="p" name="postgresql" size={44} />,
+    <Glyph key="o">{t.flow[3].glyph}</Glyph>,
+  ];
+
+  return (
+    <>
+      <PageHead title={t.title} intro={t.intro} />
+
+      <div className="mt-16">
+        <Flow steps={t.flow.map((s, i) => ({ ...s, node: nodes[i] }))} />
+      </div>
+
+      <div className="mt-24 grid gap-5 md:grid-cols-3">
+        {t.cards.map((c) => (
+          <MiniCard
+            key={c.title}
+            title={c.title}
+            text={c.text}
+            className="min-h-[220px]"
+          />
+        ))}
+      </div>
+
+      <div
+        className="card glass mt-5 rounded-3xl p-10"
+        style={{
+          background:
+            "linear-gradient(160deg, rgba(161,139,255,0.18), rgba(34,211,238,0.06) 55%, rgba(255,255,255,0.03))",
+        }}
+      >
+        <div className="max-w-[680px]">
+          <h3 className="h3-card mb-2.5 !text-[26px]">{t.exampleTitle}</h3>
+          <p className="text-base leading-[1.55] text-muted">
+            {t.exampleText}
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}
