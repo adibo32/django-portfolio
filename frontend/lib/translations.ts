@@ -244,6 +244,7 @@ const de = {
       exampleTitle: "Beispiel: Voltbox",
       exampleText:
         "Mein Demo-Shop für Elektronik mit Django: 24 erfundene Produkte, dunkles 2026-Design mit Animationen, Warenkorb, Kasse und Shop-Assistent. Abgesichert mit 32 automatischen Tests. Demo-Projekt: Alle Marken, Produkte und Preise sind erfunden, keine echte Zahlung. Der Code liegt in einem privaten Repo.",
+      live: "Live-Demo ansehen",
     },
   },
 };
@@ -491,6 +492,7 @@ const en: Dict = {
       exampleTitle: "Example: Voltbox",
       exampleText:
         "My demo electronics shop built with Django: 24 invented products, a dark 2026 design with animations, cart, checkout and shop assistant. Covered by 32 automated tests. Demo project: all brands, products and prices are invented, no real payment. The code lives in a private repo.",
+      live: "View the live demo",
     },
   },
 };
