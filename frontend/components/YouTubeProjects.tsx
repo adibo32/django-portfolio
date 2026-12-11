@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useContext } from "react";
 import { LanguageContext } from "@/app/layout";
 
 const COPY = {
-  de: { title: "Mein YouTube-Kanal", intro: "KI verständlich erklärt, mit kurzen Beispielen für den Alltag.", link: "Kanal auf YouTube ansehen", denk: "KI und digitale Werkzeuge einfach erklärt, mit kurzen Beispielen für den Alltag.", note: "Einblicke in den öffentlich sichtbaren Kanal. Der Link öffnet YouTube in einem neuen Tab." },
-  en: { title: "My YouTube channel", intro: "Accessible AI explanations, with short everyday examples.", link: "View channel on YouTube", denk: "AI and digital tools explained simply, with short everyday examples.", note: "Views of the public channel. The link opens YouTube in a new tab." },
-  fr: { title: "Ma chaîne YouTube", intro: "L’IA expliquée simplement, avec de courts exemples du quotidien.", link: "Voir la chaîne sur YouTube", denk: "L’IA et les outils numériques expliqués simplement avec de courts exemples du quotidien.", note: "Aperçus de la chaîne publique. Le lien ouvre YouTube dans un nouvel onglet." },
-  ar: { title: "قناتي على يوتيوب", intro: "شرح مبسط للذكاء الاصطناعي مع أمثلة قصيرة من الحياة اليومية.", link: "شاهد القناة على يوتيوب", denk: "شرح مبسط للذكاء الاصطناعي والأدوات الرقمية مع أمثلة قصيرة من الحياة اليومية.", note: "لقطات من القناة العامة. يفتح الرابط يوتيوب في علامة تبويب جديدة." },
+  de: { guide: "Anleitung: Videos mit Claude schneiden", title: "Mein YouTube-Kanal", intro: "KI verständlich erklärt, mit kurzen Beispielen für den Alltag.", link: "Kanal auf YouTube ansehen", denk: "KI und digitale Werkzeuge einfach erklärt, mit kurzen Beispielen für den Alltag.", note: "Einblicke in den öffentlich sichtbaren Kanal. Der Link öffnet YouTube in einem neuen Tab." },
+  en: { guide: "Guide: Edit videos with Claude", title: "My YouTube channel", intro: "Accessible AI explanations, with short everyday examples.", link: "View channel on YouTube", denk: "AI and digital tools explained simply, with short everyday examples.", note: "Views of the public channel. The link opens YouTube in a new tab." },
+  fr: { guide: "Guide : monter des vidéos avec Claude", title: "Ma chaîne YouTube", intro: "L’IA expliquée simplement, avec de courts exemples du quotidien.", link: "Voir la chaîne sur YouTube", denk: "L’IA et les outils numériques expliqués simplement avec de courts exemples du quotidien.", note: "Aperçus de la chaîne publique. Le lien ouvre YouTube dans un nouvel onglet." },
+  ar: { guide: "دليل: مونتاج الفيديو مع Claude", title: "قناتي على يوتيوب", intro: "شرح مبسط للذكاء الاصطناعي مع أمثلة قصيرة من الحياة اليومية.", link: "شاهد القناة على يوتيوب", denk: "شرح مبسط للذكاء الاصطناعي والأدوات الرقمية مع أمثلة قصيرة من الحياة اليومية.", note: "لقطات من القناة العامة. يفتح الرابط يوتيوب في علامة تبويب جديدة." },
 };
 
 const CHANNELS = [
@@ -774,7 +775,10 @@ export function YouTubeProjects() {
               <p className="font-mono text-xs text-accent mb-3" dir="ltr">{channel.handle}</p>
               <h3 className="text-2xl font-semibold text-white mb-3">{channel.name}</h3>
               <p className="text-muted leading-relaxed mb-6">{t[channel.key]}</p>
-              <a href={channel.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{t.link} ↗</a>
+              <div className="flex flex-wrap items-center gap-x-6">
+                <a href={channel.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{t.link} ↗</a>
+                <Link href="/anleitungen/claude-videoschnitt" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{t.guide} →</Link>
+              </div>
             </div>
           </article>
         ))}
