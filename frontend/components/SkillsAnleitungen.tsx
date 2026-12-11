@@ -12,9 +12,16 @@ const COPY = {
     intro:
       "Schritt-für-Schritt-Anleitungen und Claude-Skills aus meinen Videos. Jede Anleitung hat ihre eigene Seite mit einem festen Link.",
     tag: "Anleitung",
-    cardTitle: "Videos mit Claude schneiden",
-    cardDesc:
-      "Von der Claude-Installation bis zum fertigen Reel: 6 Schritte, 5 Werkzeuge und 3 Prompts zum Kopieren.",
+    cards: [
+      {
+        title: "Videos mit Claude schneiden",
+        desc: "Von der Claude-Installation bis zum fertigen Reel: 6 Schritte, 5 Werkzeuge und 3 Prompts zum Kopieren.",
+      },
+      {
+        title: "Film per Chat: Reels mit Claude & Remotion",
+        desc: "Ein Satz wird ein 30-Sekunden-Reel: 6 Schritte, 3 Werkzeuge und 3 Prompts zum Kopieren.",
+      },
+    ],
     cardLink: "Anleitung lesen",
     moreTitle: "Weitere folgen",
     moreDesc:
@@ -26,9 +33,16 @@ const COPY = {
     intro:
       "Step-by-step guides and Claude skills from my videos. Every guide has its own page with a permanent link.",
     tag: "Guide",
-    cardTitle: "Editing videos with Claude",
-    cardDesc:
-      "From installing Claude to the finished reel: 6 steps, 5 tools and 3 prompts to copy.",
+    cards: [
+      {
+        title: "Editing videos with Claude",
+        desc: "From installing Claude to the finished reel: 6 steps, 5 tools and 3 prompts to copy.",
+      },
+      {
+        title: "Film via chat: reels with Claude & Remotion",
+        desc: "One sentence becomes a 30-second reel: 6 steps, 3 tools and 3 prompts to copy.",
+      },
+    ],
     cardLink: "Read the guide",
     moreTitle: "More coming soon",
     moreDesc: "New guides and skills about Claude and AI tools will land here.",
@@ -39,9 +53,16 @@ const COPY = {
     intro:
       "Des guides pas à pas et des skills Claude tirés de mes vidéos. Chaque guide a sa propre page avec un lien permanent.",
     tag: "Guide",
-    cardTitle: "Monter des vidéos avec Claude",
-    cardDesc:
-      "De l'installation de Claude au reel terminé : 6 étapes, 5 outils et 3 prompts à copier.",
+    cards: [
+      {
+        title: "Monter des vidéos avec Claude",
+        desc: "De l'installation de Claude au reel terminé : 6 étapes, 5 outils et 3 prompts à copier.",
+      },
+      {
+        title: "Un film par chat : reels avec Claude et Remotion",
+        desc: "Une phrase devient un reel de 30 secondes : 6 étapes, 3 outils et 3 prompts à copier.",
+      },
+    ],
     cardLink: "Lire le guide",
     moreTitle: "D'autres suivront",
     moreDesc:
@@ -53,9 +74,16 @@ const COPY = {
     intro:
       "أدلة خطوة بخطوة ومهارات Claude من فيديوهاتي. كل دليل له صفحته الخاصة برابط ثابت.",
     tag: "دليل",
-    cardTitle: "مونتاج الفيديو مع Claude",
-    cardDesc:
-      "من تثبيت Claude إلى الفيديو الجاهز: 6 خطوات و5 أدوات و3 أوامر للنسخ.",
+    cards: [
+      {
+        title: "مونتاج الفيديو مع Claude",
+        desc: "من تثبيت Claude إلى الفيديو الجاهز: 6 خطوات و5 أدوات و3 أوامر للنسخ.",
+      },
+      {
+        title: "فيلم عبر الدردشة: مقاطع مع Claude وRemotion",
+        desc: "جملة واحدة تتحول إلى فيديو 30 ثانية: 6 خطوات و3 أدوات و3 أوامر للنسخ.",
+      },
+    ],
     cardLink: "اقرأ الدليل",
     moreTitle: "المزيد قريبًا",
     moreDesc: "أدلة ومهارات جديدة حول Claude وأدوات الذكاء الاصطناعي تأتي هنا.",
@@ -63,7 +91,8 @@ const COPY = {
 };
 
 const ENTRIES = [
-  { href: "/anleitungen/claude-videoschnitt", key: "schnitt" },
+  { href: "/anleitungen/claude-videoschnitt", card: 0 },
+  { href: "/anleitungen/film-per-chat", card: 1 },
 ];
 
 export function SkillsAnleitungen() {
@@ -90,9 +119,9 @@ export function SkillsAnleitungen() {
                 className="card glass group rounded-3xl p-8"
               >
                 <p className="eyebrow">{t.tag}</p>
-                <h2 className="h3-card mb-2.5">{t.cardTitle}</h2>
+                <h2 className="h3-card mb-2.5">{t.cards[e.card].title}</h2>
                 <p className="text-base leading-[1.55] text-muted">
-                  {t.cardDesc}
+                  {t.cards[e.card].desc}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-2 font-semibold text-accent">
                   {t.cardLink}
