@@ -22,6 +22,7 @@ export function Navbar() {
     { label: t.about, href: "/about" },
     { label: t.skills, href: "/#kompetenzen" },
     { label: t.projects, href: "/#projekte" },
+    { label: t.guides, href: "/skills-anleitungen" },
     { label: t.contact, href: "/contact" },
   ];
 
