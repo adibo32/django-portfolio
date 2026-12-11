@@ -6,6 +6,7 @@ type Card = { title: string; text: string };
 const de = {
   nav: {
     home: "Startseite",
+    guides: "Anleitungen",
     about: "Über mich",
     skills: "Kompetenzen",
     projects: "Projekte",
@@ -254,6 +255,7 @@ export type Dict = typeof de;
 const en: Dict = {
   nav: {
     home: "Home",
+    guides: "Guides",
     about: "About",
     skills: "Skills",
     projects: "Projects",
