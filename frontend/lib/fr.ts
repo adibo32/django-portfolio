@@ -3,6 +3,7 @@ import type { Dict } from "./translations";
 export const fr: Dict = {
   nav: {
     home: "Accueil",
+    guides: "Guides",
     about: "À propos",
     skills: "Compétences",
     projects: "Projets",
