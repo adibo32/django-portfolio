@@ -21,6 +21,10 @@ const COPY = {
         title: "Film per Chat: Reels mit Claude & Remotion",
         desc: "Ein Satz wird ein 30-Sekunden-Reel: 6 Schritte, 3 Werkzeuge und 3 Prompts zum Kopieren.",
       },
+      {
+        title: "Compact in Claude testen",
+        desc: "Den installierten Compact-Skill mit fiktiven Notizen testen und die Antwort danach prüfen.",
+      },
     ],
     cardLink: "Anleitung lesen",
     moreTitle: "Weitere folgen",
@@ -42,6 +46,10 @@ const COPY = {
         title: "Film via chat: reels with Claude & Remotion",
         desc: "One sentence becomes a 30-second reel: 6 steps, 3 tools and 3 prompts to copy.",
       },
+      {
+        title: "Test Compact in Claude (German)",
+        desc: "Test the installed Compact skill with fictional notes and check Claude’s follow-up answer.",
+      },
     ],
     cardLink: "Read the guide",
     moreTitle: "More coming soon",
@@ -61,6 +69,10 @@ const COPY = {
       {
         title: "Un film par chat : reels avec Claude et Remotion",
         desc: "Une phrase devient un reel de 30 secondes : 6 étapes, 3 outils et 3 prompts à copier.",
+      },
+      {
+        title: "Tester Compact dans Claude (en allemand)",
+        desc: "Testez le skill Compact installé avec des notes fictives, puis vérifiez la réponse de Claude.",
       },
     ],
     cardLink: "Lire le guide",
@@ -83,6 +95,10 @@ const COPY = {
         title: "فيلم عبر الدردشة: مقاطع مع Claude وRemotion",
         desc: "جملة واحدة تتحول إلى فيديو 30 ثانية: 6 خطوات و3 أدوات و3 أوامر للنسخ.",
       },
+      {
+        title: "اختبار Compact في Claude (بالألمانية)",
+        desc: "اختبر مهارة Compact المثبّتة بملاحظات خيالية، ثم تحقّق من إجابة Claude.",
+      },
     ],
     cardLink: "اقرأ الدليل",
     moreTitle: "المزيد قريبًا",
@@ -93,6 +109,7 @@ const COPY = {
 const ENTRIES = [
   { href: "/anleitungen/claude-videoschnitt", card: 0 },
   { href: "/anleitungen/film-per-chat", card: 1 },
+  { href: "/anleitungen/claude-compact", card: 2 },
 ];
 
 export function SkillsAnleitungen() {
