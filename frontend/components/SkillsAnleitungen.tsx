@@ -25,7 +25,12 @@ const COPY = {
         title: "Compact in Claude testen",
         desc: "Den installierten Compact-Skill mit fiktiven Notizen testen und die Antwort danach prüfen.",
       },
+      {
+        title: "Odoo 20: Was bricht, was es kostet",
+        desc: "Testlauf mit vier erfundenen Firmen: was vor dem Upgrade bricht, was die Rechte-Umstellung bedeutet und wie viel Arbeit es wird.",
+      },
     ],
+    toolTag: "Werkzeug",
     cardLink: "Anleitung lesen",
     moreTitle: "Weitere folgen",
     moreDesc:
@@ -50,7 +55,12 @@ const COPY = {
         title: "Test Compact in Claude (German)",
         desc: "Test the installed Compact skill with fictional notes and check Claude’s follow-up answer.",
       },
+      {
+        title: "Odoo 20: what breaks, what it costs (German)",
+        desc: "A test run with four fictional companies: what breaks before the upgrade, what the permission change means and how much work it is.",
+      },
     ],
+    toolTag: "Tool",
     cardLink: "Read the guide",
     moreTitle: "More coming soon",
     moreDesc: "New guides and skills about Claude and AI tools will land here.",
@@ -74,7 +84,12 @@ const COPY = {
         title: "Tester Compact dans Claude (en allemand)",
         desc: "Testez le skill Compact installé avec des notes fictives, puis vérifiez la réponse de Claude.",
       },
+      {
+        title: "Odoo 20 : ce qui casse, ce que ça coûte (en allemand)",
+        desc: "Un test avec quatre entreprises fictives : ce qui casse avant la mise à niveau, ce que change la refonte des droits et le travail que cela représente.",
+      },
     ],
+    toolTag: "Outil",
     cardLink: "Lire le guide",
     moreTitle: "D'autres suivront",
     moreDesc:
@@ -99,7 +114,12 @@ const COPY = {
         title: "اختبار Compact في Claude (بالألمانية)",
         desc: "اختبر مهارة Compact المثبّتة بملاحظات خيالية، ثم تحقّق من إجابة Claude.",
       },
+      {
+        title: "Odoo 20: ما الذي يتعطل وكم يكلف (بالألمانية)",
+        desc: "تجربة على أربع شركات خيالية: ما يتعطل قبل الترقية، وماذا يعني تغيير نظام الصلاحيات، وكم يستغرق العمل.",
+      },
     ],
+    toolTag: "أداة",
     cardLink: "اقرأ الدليل",
     moreTitle: "المزيد قريبًا",
     moreDesc: "أدلة ومهارات جديدة حول Claude وأدوات الذكاء الاصطناعي تأتي هنا.",
@@ -110,6 +130,7 @@ const ENTRIES = [
   { href: "/anleitungen/claude-videoschnitt", card: 0 },
   { href: "/anleitungen/film-per-chat", card: 1 },
   { href: "/anleitungen/claude-compact", card: 2 },
+  { href: "/odoo-20-check", card: 3 },
 ];
 
 export function SkillsAnleitungen() {
@@ -135,7 +156,7 @@ export function SkillsAnleitungen() {
                 href={e.href}
                 className="card glass group rounded-3xl p-8"
               >
-                <p className="eyebrow">{t.tag}</p>
+                <p className="eyebrow">{e.card === 3 ? t.toolTag : t.tag}</p>
                 <h2 className="h3-card mb-2.5">{t.cards[e.card].title}</h2>
                 <p className="text-base leading-[1.55] text-muted">
                   {t.cards[e.card].desc}
