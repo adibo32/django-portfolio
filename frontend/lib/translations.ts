@@ -154,6 +154,10 @@ const de = {
       exampleTitle: "Beispiel: Bau-ERP",
       exampleText:
         "Ein Odoo-16-Modul für Bauunternehmen mit Projekten, Angeboten, Einkauf, Material, Maschinen und Abrechnung.",
+      upgradeTitle: "Odoo-Upgrade: Prüfung gratis, Portierung zum Festpreis",
+      upgradeText:
+        "Vor jedem Upgrade steht die Frage: Was bricht? Der Odoo-20-Check liest Ihre Module und meldet jede Stelle mit Datei, Zeile und Fix. Die Portierung danach übernehme ich zum Festpreis.",
+      upgradeCta: "Zum Odoo-20-Check",
     },
     api: {
       title: "Schnittstellen und Datenaustausch",
@@ -403,6 +407,10 @@ const en: Dict = {
       exampleTitle: "Example: construction ERP",
       exampleText:
         "An Odoo 16 module for construction companies with projects, quotes, purchasing, materials, machines and invoicing.",
+      upgradeTitle: "Odoo upgrades: free check, fixed-price port",
+      upgradeText:
+        "Before any upgrade the question is what breaks. The Odoo 20 check reads your modules and reports every spot with file, line and fix. I take on the port afterwards at a fixed price.",
+      upgradeCta: "Open the Odoo 20 check",
     },
     api: {
       title: "Integrations and data exchange",

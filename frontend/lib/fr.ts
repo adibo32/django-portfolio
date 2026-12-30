@@ -151,6 +151,10 @@ export const fr: Dict = {
       exampleTitle: "Exemple : ERP BTP",
       exampleText:
         "Un module Odoo 16 pour les entreprises du bâtiment avec projets, devis, achats, matériaux, machines et facturation.",
+      upgradeTitle: "Migration Odoo : diagnostic gratuit, portage à prix fixe",
+      upgradeText:
+        "Avant toute migration, la question est : qu'est-ce qui casse ? Le diagnostic Odoo 20 lit vos modules et signale chaque point avec fichier, ligne et correction. Je prends ensuite le portage à prix fixe.",
+      upgradeCta: "Voir le diagnostic Odoo 20",
     },
     api: {
       title: "Interfaces et échange de données",
