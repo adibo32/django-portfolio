@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react";
 import { Logo } from "@/lib/logos";
 import { useTranslation } from "@/lib/useTranslation";
 import { CodeLink, MiniCard, PageHead } from "./parts";
@@ -58,6 +60,20 @@ export function ErpView() {
             className="min-h-[220px]"
           />
         ))}
+      </div>
+
+      <div className="card glass mt-5 flex flex-wrap items-center justify-between gap-6 rounded-3xl p-10">
+        <div className="max-w-[620px]">
+          <h3 className="h3-card mb-2.5 !text-[26px]">{t.upgradeTitle}</h3>
+          <p className="text-base leading-[1.55] text-muted">{t.upgradeText}</p>
+        </div>
+        <Link
+          href="/odoo-20-check"
+          className="btn glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white"
+        >
+          {t.upgradeCta}
+          <ArrowRight size={16} weight="bold" />
+        </Link>
       </div>
 
       <div
